@@ -52,13 +52,17 @@ const Sig={
    x.scale(pop*1.45,pop*1.45);x.rotate(ang);
    // glass pyramid of coupes, seen from above-front: 4-3-2-1
    x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,26,40,12,0,0,TAU);x.fill();
+   const ti=this.towerImg();if(ti){x.drawImage(ti,-ti.width/4,-6-ti.height/4,ti.width/2,ti.height/2);x.restore();this.label(x,w);continue}
    const rows=[4,3,2,1];for(let r=0;r<4;r++){const n=rows[r],y=18-r*15;for(let j=0;j<n;j++){const cx=(j-(n-1)/2)*17;
     x.fillStyle='#f6cf55';x.strokeStyle='#7a5512';x.lineWidth=1.8;x.beginPath();x.moveTo(cx-8,y-6);x.lineTo(cx+8,y-6);x.lineTo(cx+2,y+3);x.lineTo(cx-2,y+3);x.closePath();x.fill();x.stroke();
     x.strokeStyle='#7a5512';x.beginPath();x.moveTo(cx,y+3);x.lineTo(cx,y+7);x.stroke()}}
    x.fillStyle='#fff8dc';for(let k=0;k<5;k++){const a=w.t*3+k*1.3,rr=(w.t*40+k*13)%34;x.globalAlpha=.7;x.beginPath();x.arc(Math.cos(a)*6,-40-rr,2,0,TAU);x.fill()}
-   x.restore();
-   if(!w.wob&&!w.fall&&Math.sin(w.t*5)>-.2){x.globalAlpha=.9;x.font='900 16px system-ui,sans-serif';x.textAlign='center';x.fillStyle='#fff3c4';x.strokeStyle='rgba(40,20,0,.8)';x.lineWidth=4;x.strokeText('🍾 BUMP!',w.x,w.y-64);x.fillText('🍾 BUMP!',w.x,w.y-64)}}
+   x.restore();this.label(x,w)}
   x.restore()},
+ // painted tower with a dark outline baked in once (pale glass vanished on white tablecloths)
+ towerImg(){if(this._ti)return this._ti;const i=Art.get('prop_champagne');if(!i)return null;const H=148,k=H/i.naturalHeight,W=Math.round(i.naturalWidth*k),c=document.createElement('canvas');c.width=W+16;c.height=H+16;const g=c.getContext('2d');g.shadowColor='rgba(60,30,0,.95)';g.shadowBlur=9;g.drawImage(i,8,8,W,H);g.drawImage(i,8,8,W,H);g.shadowBlur=0;g.drawImage(i,8,8,W,H);return this._ti=c},
+ label(x,w){{
+   if(!w.wob&&!w.fall&&Math.sin(w.t*5)>-.2){x.save();x.globalAlpha=.9;x.font='900 16px system-ui,sans-serif';x.textAlign='center';x.fillStyle='#fff3c4';x.strokeStyle='rgba(40,20,0,.8)';x.lineWidth=4;x.strokeText('🍾 BUMP!',w.x,w.y-82);x.fillText('🍾 BUMP!',w.x,w.y-82);x.restore()}}},
  // ── cheese wheels ──
  spawnWheel(){const G=Game,p=G.p,hor=Math.random()<.5,off=(Math.random()*2-1)*220,dir=Math.random()<.5?1:-1,A=ARENA-60;
   const lane=hor?U.clamp(p.y+off,-1180,A):U.clamp(p.x+off,-A,A);
@@ -87,7 +91,7 @@ const Sig={
    x.restore();
    if(!warn){const wx=v.hor?v.pos:v.lane,wy=v.hor?v.lane:v.pos,r=this.CW_R;x.save();x.translate(wx,wy);
     x.globalAlpha=.3;x.fillStyle='#000';x.beginPath();x.ellipse(4,r*.75,r*.95,r*.3,0,0,TAU);x.fill();x.globalAlpha=1;
-    x.rotate(v.spin);x.fillStyle='#b8700f';x.beginPath();x.arc(0,0,r,0,TAU);x.fill();x.strokeStyle='#5a3405';x.lineWidth=4;x.stroke();               // rind
+    x.rotate(v.spin);if(Art.fit(x,'prop_cheesewheel',0,0,r*2.1)){x.restore();continue}x.fillStyle='#b8700f';x.beginPath();x.arc(0,0,r,0,TAU);x.fill();x.strokeStyle='#5a3405';x.lineWidth=4;x.stroke();               // rind
     x.fillStyle='#ffd34d';x.beginPath();x.arc(0,0,r*.8,0,TAU);x.fill();
     x.strokeStyle='rgba(150,95,10,.45)';x.lineWidth=2;for(let j=0;j<6;j++){const a=j/6*TAU;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*r*.82,Math.sin(a)*r*.82);x.stroke()}
     x.fillStyle='#d99a1c';for(const [a,d,s] of [[.5,.45,7],[2.2,.6,5],[3.9,.35,6],[5.1,.62,4]]){x.beginPath();x.arc(Math.cos(a)*r*d,Math.sin(a)*r*d,s,0,TAU);x.fill()}

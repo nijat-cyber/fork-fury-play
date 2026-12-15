@@ -7,7 +7,7 @@ pattern(x,n,world){const i=Art.get(n);if(!i)return null;const p=x.createPattern(
 // painted centre rug over the vector one (tassels overhang; baked into Perf floor tiles)
 rugs:['bistro','diner','sushi','grill','pizza','palais','midnight','baron'],
 rug(x,v,k){const r=this.rugs.includes(k)&&Art.get('rug_'+k);if(!r||!(v.x0<340&&v.x1>-340&&v.y0<220&&v.y1>-220))return;const w=660,h=w*r.height/r.width;x.drawImage(r,-w/2,-h/2,w,h)},
-preload(){const k=this.key();Art.preload(['floor_'+k,'floor_kitchen','table_'+k,'counter_items','counter_plain','stove','mouse_hole','mess_soup','mess_crumbs','mess_plate','mess_wine','mess_syrup','pickup_coffee','pickup_medkit','pickup_coin','icon_magnet','icon_chest','top_cat','top_busboy','top_janitor','plant'].concat(this.rugs.includes(k)?['rug_'+k]:[]).concat(Object.keys(ENEMIES).map(e=>'mouse_'+e),Object.keys(BOSSES).map(b=>'boss_'+b+'_top')))},
+preload(){const k=this.key();Art.preload(['floor_'+k,'floor_kitchen','table_'+k,'counter_items','counter_plain','stove','mouse_hole','mess_soup','mess_crumbs','mess_plate','mess_wine','mess_syrup','pickup_coffee','pickup_medkit','pickup_coin','icon_magnet','icon_chest','top_cat','top_busboy','top_janitor','plant','prop_champagne','prop_cheesewheel'].concat(this.rugs.includes(k)?['rug_'+k]:[]).concat(Object.keys(ENEMIES).map(e=>'mouse_'+e),Object.keys(BOSSES).map(b=>'boss_'+b+'_top')))},
 install(){const R=Restaurant,df=R.drawFloor,dfu=R.drawFurniture,st=R.setTheme;const W=this;
  R.setTheme=function(){const r=st.apply(this,arguments);this._art=null;W.preload();return r};
  // floors: swap the generated patterns for painted tiles once they are loaded
