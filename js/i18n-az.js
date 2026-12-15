@@ -1112,4 +1112,5 @@ I18N_DICT.az={"{0} / {1} dmg":"{0} / {1} zərər",
 "splash!":"Şappıltı!",
 "squish!":"Əzildi!",
 "champagne tower":"Şampan qülləsi",
-"cheese wheel":"Pendir təkəri"};
+"cheese wheel":"Pendir təkəri",
+"mouse bombs":"Siçan bombaları"};

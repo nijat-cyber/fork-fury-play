@@ -1112,4 +1112,5 @@ I18N_DICT.tr={"{0} / {1} dmg":"{0} / {1} hasar",
 "splash!":"Şlap!",
 "squish!":"Ezildi!",
 "champagne tower":"Şampanya kulesi",
-"cheese wheel":"Peynir tekerleği"};
+"cheese wheel":"Peynir tekerleği",
+"mouse bombs":"Fare bombaları"};
