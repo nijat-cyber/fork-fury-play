@@ -46,8 +46,8 @@ draw(x){const G=Game,p=G.p;if(!p||G.state==='menu')return;const t=G.t,pulse=.5+M
   label(cx,-1185-pulse*5,'⬆ PICK UP ORDER HERE','#ffd166')}
  const I=People.insp;if(I)label(I.x,I.y-96-pulse*4,'🕵️ INSPECTOR · KEEP IT CLEAN','#bde0fe');
  // guide line for new players
- if(tx!=null&&(Save.d.served||0)<6){const d=Math.hypot(tx-p.x,ty-p.y);if(d>110){const ux=(tx-p.x)/d,uy=(ty-p.y)/d,s=40,e=Math.min(d-70,900);x.strokeStyle=p.carry?'rgba(95,212,196,.75)':'rgba(255,209,102,.75)';x.lineWidth=5;x.lineCap='round';x.setLineDash([2,16]);x.lineDashOffset=-t*60;x.beginPath();x.moveTo(p.x+ux*s,p.y+uy*s);x.lineTo(p.x+ux*e,p.y+uy*e);x.stroke();x.setLineDash([])}}},
-hud(){const p=Game.p;if(!p)return;const I=People.insp,g=I?(I.viol<=4?'A':I.viol<=10?'B':I.viol<=18?'C':'F'):'';const s=I&&!p.carry?'🕵️ Inspector: keep his circle clean · Grade '+g:p.carry?'🍽️ Take '+p.carry.dish+' to the table with the bubble → TIPS 💰 + heal ❤️':this.need()?'🔔 New order! Touch the COUNTER at the top to pick it up':'';
+ if(tx!=null&&(p.carry||(Save.d.served||0)<6)){const d=Math.hypot(tx-p.x,ty-p.y);if(d>110){const ux=(tx-p.x)/d,uy=(ty-p.y)/d,s=40,e=Math.min(d-70,900);x.strokeStyle=p.carry?'rgba(95,212,196,.75)':'rgba(255,209,102,.75)';x.lineWidth=5;x.lineCap='round';x.setLineDash([2,16]);x.lineDashOffset=-t*60;x.beginPath();x.moveTo(p.x+ux*s,p.y+uy*s);x.lineTo(p.x+ux*e,p.y+uy*e);x.stroke();x.setLineDash([])}}},
+hud(){const p=Game.p;if(!p)return;const I=People.insp,g=I?(Fair.grade(I.viol)):'';const s=I&&!p.carry?'🕵️ Inspector: keep his circle clean · Grade '+g:p.carry?'🍽️ Take '+p.carry.dish+' to the table with the bubble → TIPS 💰 + heal ❤️':this.need()?'🔔 Order ready! Touch the COUNTER at the top to pick it up':'';
  if(s!==this.hudTxt){this.hudTxt=s;$('h-carry').textContent=s}},
 install(){const G=this;
  const sv=Game.service;Game.service=function(dt){const r=sv.apply(this,arguments);if(!Save.d.help.orders&&this.state==='playing'&&G.need()){Save.d.help.orders=1;Save.flush&&Save.flush();setTimeout(()=>G.card(false),350)}return r};

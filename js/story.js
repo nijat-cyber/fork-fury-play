@@ -77,7 +77,7 @@ const Tut={on:false,i:0,t:0,
 steps:[
 {x:()=>'👋 Welcome! '+(Input.touch?'Put your thumb down anywhere and drag':'Move with WASD or the arrow keys')+' to walk around.',ok:(G,T)=>T.moved>450},
 {x:()=>'🍴 You throw forks at the nearest mouse automatically. Catch 8 mice!',in:(G,T)=>{T.k0=G.kills},ok:(G,T)=>G.kills-T.k0>=8},
-{x:()=>'🔔 A customer is ordering! Run to the kitchen COUNTER at the top to pick up the dish.',in:G=>{G.orderT=0},ok:G=>!!G.p.carry||G.delivered>0},
+{x:()=>'🔔 A customer is ordering! The kitchen cooks it first — when the bell rings, run to the COUNTER at the top to pick it up.',in:G=>{G.orderT=0},ok:G=>!!G.p.carry||G.delivered>0},
 {x:()=>'🍝 Follow the arrow to the table with the bubble and deliver it for tips + healing!',ok:G=>G.delivered>0,back:G=>!G.p.carry&&!G.delivered?2:-1},
 {x:()=>'💨 '+(Input.touch?(Controls.mode()==='buttons'?'Tap DASH':'Flick your thumb fast (or double-tap)'):'Press SPACE')+' to dash through mice and dodge.',ok:G=>G.p.dashT>0,max:12},
 {x:()=>'🧀 Masked cheese thieves raid the kitchen! Catch them before the KITCHEN bar empties.',in:()=>{Director.thiefT=0},ok:G=>G.thiefKills>0,max:22},
