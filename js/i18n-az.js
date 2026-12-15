@@ -1113,4 +1113,5 @@ I18N_DICT.az={"{0} / {1} dmg":"{0} / {1} zərər",
 "squish!":"Əzildi!",
 "champagne tower":"Şampan qülləsi",
 "cheese wheel":"Pendir təkəri",
-"mouse bombs":"Siçan bombaları"};
+"mouse bombs":"Siçan bombaları",
+"power cut! the mice are slow in the dark":"İşıqlar söndü! Qaranlıqda siçanlar yavaşdır"};

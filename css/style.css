@@ -375,3 +375,8 @@ svg.flag{width:30px;height:20px;border-radius:3px;flex:none;box-shadow:0 0 0 1px
 .banner{top:24%;font-size:clamp(22px,7vw,42px)}
 .fd{padding:4px 10px 4px 9px}.fd small{display:none}
 }
+
+/* CALM: feed cards step aside while a centre banner/praise plays; menu tagline fits one line on phones */
+.feed{transition:opacity .25s}
+body.calm-ban .feed{opacity:.12}
+@media (max-width:520px){.tagline{letter-spacing:.22em;font-size:10px;white-space:nowrap}}

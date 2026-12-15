@@ -27,7 +27,7 @@ const LEVELS=[
 {n:'Smoky Grill House',th:'grill',dur:135,boss:'gnaw',pool:['grunt','swarm','spitter','split','bomber','tank'],diff:{hp:1.55,rate:1.15,thief:1.1}},
 {n:'Pizzeria Topolino',th:'pizza',dur:145,boss:'formaggio',pool:['grunt','swarm','spitter','split','bomber','tank','wraith'],diff:{hp:2.45,rate:1.4,thief:1.35}},
 {n:'Le Grand Palais',th:'palais',dur:155,boss:'creme',pool:['grunt','swarm','spitter','split','bomber','tank','wraith'],diff:{hp:2.9,rate:1.55,thief:1.5}},
-{n:'Midnight Diner',th:'midnight',dur:165,boss:'nibbles',pool:['grunt','swarm','spitter','split','bomber','tank','tank','wraith','wraith'],diff:{hp:3.4,rate:1.7,thief:1.65}},
+{n:'Midnight Diner',th:'midnight',dur:165,boss:'nibbles',pool:['grunt','grunt','swarm','spitter','split','bomber','tank','wraith','wraith'],diff:{hp:3.4,rate:1.7,thief:1.65}},
 {n:"The Cheese Baron's Feast",th:'baron',dur:165,boss:'baron',pool:['grunt','swarm','spitter','split','bomber','bomber','tank','tank','wraith','wraith'],diff:{hp:3.5,rate:1.7,thief:1.8}}];
 
 // warm: seconds the spawn rate ramps up from 35% (and no swarms / ring swarms / thieves early) — gentle start, harder later levels.

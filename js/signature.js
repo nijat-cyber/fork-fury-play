@@ -11,9 +11,10 @@
 // Bots avoid wobbling towers and wheel lanes (tools/bot.js). Damage shows in the breakdown as CHAMPAGNE/CHEESE.
 const Sig={
  TW_EVERY:13,TW_FIRST:12,TW_MAX:2,TW_WOBBLE:1.4,TW_JOSTLE:2.5,TW_R:205,TW_DMG:200,TW_PDMG:14,
+ PC_EVERY:22,PC_FIRST:15,PC_WARN:1.6,PC_DARK:7,PC_SLOW:.65,PC_LAMP:290,
  CW_EVERY:11,CW_FIRST:18,CW_WARN:1.5,CW_SPD:1150,CW_R:54,CW_LANE:62,CW_DMG:520,CW_PDMG:22,
- kind(){const L=Game.L;return L&&L.th==='palais'?'tower':L&&L.th==='baron'?'wheel':null},
- reset(){const G=Game;this.stat={tw:0,twP:0,twM:0,twHurt:0,cw:0,cwHurt:0};G.towers=[];G.wheels=[];this.twT=this.TW_FIRST;this.cwT=this.CW_FIRST;this.shown={}},
+ kind(){const L=Game.L;return L&&L.th==='palais'?'tower':L&&L.th==='baron'?'wheel':L&&L.th==='midnight'?'night':null},
+ reset(){const G=Game;this.stat={pc:0,tw:0,twP:0,twM:0,twHurt:0,cw:0,cwHurt:0};G.towers=[];G.wheels=[];this.twT=this.TW_FIRST;this.cwT=this.CW_FIRST;this.shown={};this.pcT=this.PC_FIRST;this.pc=0;this.pcK=0},
  hint(k,msg){if(this.shown[k]||Save.d.sigSeen[k]>=3)return;this.shown[k]=1;const s=Save.d.sigSeen;s[k]=(s[k]||0)+1;UI.toast(msg)},
  // ── champagne towers ──
  spawnTower(){const G=Game,p=G.p,used=new Set(G.towers.map(t=>t.table));
@@ -97,11 +98,33 @@ const Sig={
     x.fillStyle='#d99a1c';for(const [a,d,s] of [[.5,.45,7],[2.2,.6,5],[3.9,.35,6],[5.1,.62,4]]){x.beginPath();x.arc(Math.cos(a)*r*d,Math.sin(a)*r*d,s,0,TAU);x.fill()}
     x.restore()}}
   x.restore()},
- update(dt){const k=this.kind();if(k==='tower')this.towers(dt);else if(k==='wheel')this.wheels(dt)},
+ // ── power cuts (L7 Midnight Diner) ──
+ // the lights flicker for PC_WARN s, then the room is dark for PC_DARK s except a lamp glow around you. Mice can't see either:
+ // they move at PC_SLOW speed (bosses don't) and their eyes glow. Bomb fuse circles stay visible on top of the dark.
+ night(dt){const G=Game;if(this.pc){this.pc+=dt;if(this.pc>=this.PC_WARN+this.PC_DARK){this.pc=0;this.pcT=this.PC_EVERY;AudioSys.play('level');FX.flash=.25}return}
+  this.pcT-=dt;if(this.pcT<=0){this.pc=.001;this.stat.pc=(this.stat.pc||0)+1;AudioSys.play('warn');this.hint('night','💡 POWER CUT! THE MICE ARE SLOW IN THE DARK')}},
+ dark(){return this.pc>this.PC_WARN},
+ // how dark the room is right now (0..1): flickers during the warning, fades in and out
+ darkK(){const t=this.pc;if(!t)return 0;if(t<this.PC_WARN)return Math.sin(t*28)>.2?.55*t/this.PC_WARN:0;const e=this.PC_WARN+this.PC_DARK-t;return Math.min(1,(t-this.PC_WARN)*4,e*2)},
+ darkImg(rad){const W=R.W,H=R.H,key=W+'x'+H+'x'+rad;if(this._dk===key)return this._dc;const c=this._dc||document.createElement('canvas');c.width=W*2;c.height=H*2;const g=c.getContext('2d'),gr=g.createRadialGradient(W,H,rad*.55,W,H,rad);
+  gr.addColorStop(0,'rgba(4,6,20,0)');gr.addColorStop(1,'rgba(4,6,20,.9)');g.fillStyle=gr;g.fillRect(0,0,W*2,H*2);this._dk=key;return this._dc=c},
+ drawNight(){const k=this.darkK();if(k<=0)return;const G=Game,x=R.x,c=R.cam,z=c.z*c.zoom,p=G.p,ox=R.W/2+c.sx,oy=R.H/2+c.sy;
+  const px=ox+(p.x-c.x)*z,py=oy+(p.y-c.y)*z,rad=Math.round(this.PC_LAMP*z/10)*10,img=this.darkImg(rad);
+  R.screen();x.globalAlpha=k;x.drawImage(img,px-R.W,py-R.H);x.globalAlpha=1;
+  if(this.dark()){const v=R.viewRect(),ey=Math.sin(G.t*3)>-.9;           // glowing eyes (blink now and then)
+   for(const e of G.enemies){if(e.dead||e.x<v.x0||e.x>v.x1||e.y<v.y0||e.y>v.y1||!ey)continue;const sx=ox+(e.x-c.x)*z,sy=oy+(e.y-c.y)*z,d=e.boss?5:2.4,w=(e.boss?11:5)*z;
+    x.fillStyle=e.boss?'#ff3b3b':'#ffe66d';x.fillRect(sx-w-d/2,sy-d/2-3*z,d,d);x.fillRect(sx+w-d/2,sy-d/2-3*z,d,d)}}
+  R.world();if(typeof Fair==='object')Fair.draw(x);R.screen()},
+ update(dt){const k=this.kind();if(k==='tower')this.towers(dt);else if(k==='wheel')this.wheels(dt);else if(k==='night')this.night(dt)},
  install(){
   if(typeof SRC_N==='object'){SRC_N.champagne='CHAMPAGNE TOWER';SRC_N.cheese='CHEESE WHEEL'}
   const st=Game.start;Game.start=function(){Sig.reset();return st.apply(this,arguments)};
-  const sp=Game.step;Game.step=function(dt){const r=sp.apply(this,arguments);if(this.state==='playing')Sig.update(dt);return r};
+  const sp=Game.step;Game.step=function(dt){const slow=this.state==='playing'&&Sig.pc&&Sig.dark(),E=this.enemies;
+   if(slow)for(const e of E){e._sx=e.x;e._sy=e.y}
+   const r=sp.apply(this,arguments);
+   if(slow){const k=Sig.PC_SLOW;for(const e of E)if(!e.boss&&e._sx!==undefined){e.x=e._sx+(e.x-e._sx)*k;e.y=e._sy+(e.y-e._sy)*k}for(const e of E)e._sx=undefined}   // mice grope in the dark
+   if(this.state==='playing')Sig.update(dt);return r};
+  const po=R.post;R.post=function(){if(Sig.pc&&/playing|draft|paused/.test(Game.state))try{Sig.drawNight()}catch(e){}return po.apply(this,arguments)};
   const hd=Hype.drawWorld;Hype.drawWorld=function(x){const r=hd.apply(this,arguments);try{const c=x||R.x;Sig.drawWheels(c);Sig.drawTowers(c)}catch(e){}return r};
   Sig.reset();
  }

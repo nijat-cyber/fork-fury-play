@@ -1113,4 +1113,5 @@ I18N_DICT.tr={"{0} / {1} dmg":"{0} / {1} hasar",
 "squish!":"Ezildi!",
 "champagne tower":"Şampanya kulesi",
 "cheese wheel":"Peynir tekerleği",
-"mouse bombs":"Fare bombaları"};
+"mouse bombs":"Fare bombaları",
+"power cut! the mice are slow in the dark":"Elektrik kesildi! Karanlıkta fareler yavaş"};
