@@ -380,3 +380,7 @@ svg.flag{width:30px;height:20px;border-radius:3px;flex:none;box-shadow:0 0 0 1px
 .feed{transition:opacity .25s}
 body.calm-ban .feed{opacity:.12}
 @media (max-width:520px){.tagline{letter-spacing:.22em;font-size:10px;white-space:nowrap}}
+
+/* FIRST (js/first.js): brand-new player sees only the title and START SHIFT */
+body.ff-new #m-streak,body.ff-new #m-owner,body.ff-new #m-event,body.ff-new #m-wk,body.ff-new #m-fr,body.ff-new .menu-main .stat-row,body.ff-new .menu-main .tabs,body.ff-new .menu-main .tab-pane,body.ff-new .menu-main .tab-body{display:none!important}
+body.ff-new .menu-main{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important}
