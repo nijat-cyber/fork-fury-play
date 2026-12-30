@@ -1115,3 +1115,20 @@ I18N_DICT.az={"{0} / {1} dmg":"{0} / {1} zərər",
 "cheese wheel":"Pendir təkəri",
 "mouse bombs":"Siçan bombaları",
 "power cut! the mice are slow in the dark":"İşıqlar söndü! Qaranlıqda siçanlar yavaşdır"};
+
+// Controls, shift results and owner requests
+Object.assign(I18N_DICT.az, {
+  "welcome! put your thumb down anywhere and drag to walk around.": "Xoş gəldin! Hərəkət etmək üçün barmağını ekranın istənilən yerinə qoyub sürüşdür.",
+  "a customer is ordering! the kitchen cooks it first": "Müştəri sifariş verdi! Əvvəlcə yemək hazırlanır",
+  "when the bell rings, run to the counter at the top to pick it up.": "Zəng çalanda yeməyi yuxarıdakı piştaxtadan götür.",
+  "flick your thumb fast (or double-tap) to dash through mice and dodge.": "Siçanların arasından sıçrayıb keçmək üçün barmağını sürətlə sürüşdür və ya ekrana iki dəfə toxun.",
+  "tap dash to dash through mice and dodge.": "Siçanların arasından keçmək üçün sıçrayış düyməsinə toxun.",
+  "press space to dash through mice and dodge.": "Siçanların arasından sıçrayıb keçmək üçün boşluq düyməsini bas.",
+  "restaurant damage": "Dağıntı zərəri",
+  "serve a regular customer in one shift": "Bir növbədə bir daimi müştəriyə xidmət et",
+  "use frenzy {0} times in one shift": "Bir növbədə {0} dəfə coşqu rejimini işə sal",
+  "clear a level with the kitchen above {0}": "Mətbəxin göstəricisini {0} həddindən yuxarı saxlayaraq səviyyəni keç",
+  "only {0} short of your best": "Rekorduna cəmi {0} qaldı",
+  "so close!": "Bir də cəhd et!",
+  "level up → pick a card. survive until the chef boss shows up, then fork him! good luck!": "Səviyyən artanda kart seç. Baş aşpaz gələnə qədər döz, sonra onu məğlub et! Uğurlar!"
+});

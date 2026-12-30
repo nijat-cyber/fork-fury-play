@@ -91,4 +91,14 @@ Object.assign(UI,{owner(){const o=People.own(),box=$('owner-box');let h='<div cl
 h+='<div class="sec-h" style="color:#e9c46a;border-color:rgba(233,196,106,.25)">TODAY\'S REQUESTS</div>'+o.ms.map(m=>'<div class="ms"><span>📋 '+MISSIONS[m.k].d(m.n)+'</span><b>+$'+m.r+'</b></div>').join('');
 h+='<div class="sec-h">OUR FAVORITE CUSTOMERS</div><div class="shop">';const lv=Save.d.lv||1;for(const k in VIPS){const V=VIPS[k],hh=vipH(k),tr=vipTier(k),lock=V.lv>lv;h+='<div class="shop-item'+(lock?' poor':'')+'" style="cursor:default"><span class="vip-e">'+(lock?'❔':ArtUI.ico(V,'face'))+'</span><div class="si-n">'+(lock?'???':V.n)+'</div><div class="si-d">'+(lock?'Visits from level '+V.lv:'Favorite: '+V.dish+' · boosts '+V.perk)+'</div><div class="vip-h">'+'♥'.repeat(hh)+'<i>'+'♥'.repeat(10-hh)+'</i></div><div class="eq-fx">'+(tr?'NOW: '+V.fmt(V.val[tr-1]):'NO PERK YET')+'</div>'+(tr<3&&!lock?'<div class="eq-nx">AT ♥'+HEART_T[tr]+': '+V.fmt(V.val[tr])+'</div>':'')+'</div>'}h+='</div>';box.innerHTML=h;
 const mo=$('m-owner');mo.innerHTML='<span>'+OWNER.e+'</span><span><b>'+OWNER.n+'</b> has '+o.ms.length+' requests for you · up to $'+o.ms.reduce((a,m)=>a+m.r,0)+'</span>';mo.onclick=()=>{document.querySelector('[data-tab=owner]').click()}},
-ownerEnd(){const el=$('e-owner'),d=People.endDone||[];if(d.length){el.innerHTML=d.map(m=>'👩‍💼 ✓ '+MISSIONS[m.k].d(m.n)+' <b>+$'+m.r+'</b>').join('<br>')+(People.trustUp?'<br><b style="color:#ff6b9d">♥ THE OWNER TRUSTS YOU MORE — +3% TIPS FOREVER</b>':'');Confetti.burst(60)}else{const o=People.own();el.innerHTML='👩‍💼 <span style="opacity:.75">Owner\'s next request: '+MISSIONS[o.ms[0].k].d(o.ms[0].n)+' <b>+$'+o.ms[0].r+'</b></span>'}People.endDone=[];People.trustUp=false}});
+ownerEnd(){
+ const el=$('e-owner'),done=People.endDone||[];
+ // Keep the reward outside the translated sentence, regardless of its value.
+ const request=m=>'<span>'+MISSIONS[m.k].d(m.n)+'</span> <b class="notr">+$'+m.r+'</b>';
+ if(done.length){
+  el.innerHTML=done.map(m=>'👩‍💼 ✓ '+request(m)).join('<br>')+(People.trustUp?'<br><b style="color:#ff6b9d">♥ THE OWNER TRUSTS YOU MORE — +3% TIPS FOREVER</b>':'');
+  Confetti.burst(60);
+ }else{
+  el.innerHTML='👩‍💼 <span style="opacity:.75"><span>Owner\'s next request</span>: '+request(People.own().ms[0])+'</span>';
+ }
+ People.endDone=[];People.trustUp=false}});

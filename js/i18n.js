@@ -92,13 +92,14 @@ install(){const P=CanvasRenderingContext2D.prototype;for(const f of['fillText','
  new MutationObserver(ms=>{if(this.lang==='en')return;for(const m of ms){const t=m.target;if(m.type==='characterData')this.node(t);else if(m.type==='attributes')this.attr(t);
   else if(!t.__richBusy){if(!this.skip(t)&&this.richOk(t))this.rich(t);else for(const n of m.addedNodes)this.walk(n)}}})
   .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','aria-label']});
+ document.getElementById('quick-lang').onclick=()=>this.picker();
  const l=Save.d&&Save.d.set.lang;if(l)this.set(l);else this.picker()},
 // ─── language choice: first-launch picker + settings row ───
 buttons(cls){return this.LANGS.map(([k,n,f])=>'<button class="btn lang-b '+(cls||'')+(k===this.lang?' on':'')+'" data-lang="'+k+'">'+I18N_FLAG[f]+'<span>'+n+'</span></button>').join('')},
 picker(){const el=document.createElement('section');el.id='s-lang';el.className='screen overlay show notr';
  el.innerHTML='<div class="panel lang-p"><div class="lang-h">Choose your language</div><div class="lang-s">Dilinizi seçin · Dil seçin</div><div class="lang-list">'+this.buttons()+'</div></div>';
- document.body.appendChild(el);el.querySelectorAll('.lang-b').forEach(b=>b.classList.toggle('on',b.dataset.lang===this.guess()));
- el.querySelectorAll('.lang-b').forEach(b=>b.onclick=()=>{if(typeof AudioSys!=='undefined'){AudioSys.unlock();AudioSys.play('ui')}this.set(b.dataset.lang);el.classList.remove('show');setTimeout(()=>el.remove(),300);this.row()})},
+ document.body.appendChild(el);el.querySelectorAll('.lang-b').forEach(b=>b.classList.toggle('on',b.dataset.lang===(Save.d.set.lang||this.guess())));
+ el.querySelectorAll('.lang-b').forEach(b=>b.onclick=()=>{if(typeof AudioSys!=='undefined'){AudioSys.unlock();AudioSys.play('ui')}this.set(b.dataset.lang);el.remove();this.row();if(Game.state==='menu')UI.showMenu()})},
 row(){const pane=document.getElementById('t-settings');if(!pane)return;let r=document.getElementById('set-lang');
  if(!r){r=document.createElement('div');r.id='set-lang';r.className='set-lang';pane.prepend(r)}
  r.innerHTML='<div class="sec-h">LANGUAGE</div><div class="lang-list row notr">'+this.buttons('sm')+'</div>';

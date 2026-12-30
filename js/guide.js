@@ -5,6 +5,19 @@
 //   and a dashed guide line from the waitress to where she must go (first 6 deliveries ever).
 // • Clearer HUD line. The card can be reopened from the pause screen.
 const Guide={hudTxt:'',
+// Delayed help belongs to the shift that requested it. Retry after a pause.
+scheduleHelp(key,delay,open){
+ const player=Game.p;
+ if(this.pendingHelp===player)return;
+ this.pendingHelp=player;
+ setTimeout(()=>{
+  if(this.pendingHelp!==player)return;
+  this.pendingHelp=null;
+  if(Game.p!==player||Game.state!=='playing'||Save.d.help[key])return;
+  if(key==='orders'?!this.need():!People.insp)return;
+  Save.d.help[key]=1;Save.flush();open();
+ },delay)
+},
 need(){const T=Restaurant.tables;return T.some(t=>t.order&&!t.order.taken)},
 card(fromPause){const old=$('s-orderhelp');if(old)old.remove();const s=document.createElement('section');s.id='s-orderhelp';s.className='screen overlay show';s.style.zIndex=30;
  const th=(typeof ArtWorld!=='undefined'?ArtWorld.key():'bistro'),row=(img,n,t,d)=>'<div class="oh-row"><div class="oh-n">'+n+'</div><div class="oh-i">'+img+'</div><div><b>'+t+'</b><span>'+d+'</span></div></div>';
@@ -58,8 +71,8 @@ draw(x){const G=Game,p=G.p;if(!p||G.state==='menu')return;const t=G.t,pulse=.5+M
 hud(){const p=Game.p;if(!p)return;const I=People.insp,g=I?(Fair.grade(I.viol)):'';const s=I&&!p.carry?'🕵️ Inspector: keep his circle clean · Grade '+g:p.carry?'🍽️ Take '+p.carry.dish+' to the table with the bubble → TIPS 💰 + heal ❤️':this.need()?'🔔 Order ready! Touch the COUNTER at the top to pick it up':'';
  if(s!==this.hudTxt){this.hudTxt=s;$('h-carry').textContent=s}},
 install(){const G=this;
- const sv=Game.service;Game.service=function(dt){const r=sv.apply(this,arguments);if(!Save.d.help.orders&&this.state==='playing'&&G.need()){Save.d.help.orders=1;Save.flush&&Save.flush();setTimeout(()=>G.card(false),350)}return r};
- const pu=People.update;People.update=function(){const r=pu.apply(this,arguments);G.arrowTips();if(this.insp&&!Save.d.help.insp&&Game.state==='playing'){Save.d.help.insp=1;Save.flush&&Save.flush();setTimeout(()=>G.inspCard(),300)}return r};
+ const sv=Game.service;Game.service=function(dt){const r=sv.apply(this,arguments);if(!Save.d.help.orders&&this.state==='playing'&&G.need()){G.scheduleHelp('orders',350,()=>G.card(false))}return r};
+ const pu=People.update;People.update=function(){const r=pu.apply(this,arguments);G.arrowTips();if(this.insp&&!Save.d.help.insp&&Game.state==='playing'){G.scheduleHelp('insp',300,()=>G.inspCard())}return r};
  const hs=Hype.served;Hype.served=function(){Save.d.served=(Save.d.served||0)+1;return hs.apply(this,arguments)};
  const hd=Hype.drawWorld;Hype.drawWorld=function(x){const r=hd.apply(this,arguments);try{G.draw(x||R.x)}catch(e){}return r};
  // "how do orders work?" button on the pause screen

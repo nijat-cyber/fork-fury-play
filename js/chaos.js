@@ -650,7 +650,7 @@ const Chaos=(()=>{
  }
  let show;
  function install(){
-  SRC_N.chaos=tr('RESTAURANT DAMAGE','DAĞINTI','HASAR');
+  SRC_N.chaos='RESTAURANT DAMAGE';
   bar=document.createElement('div');bar.className='bar notr';bar.style.cssText='min-height:11px;pointer-events:none';
   bar.innerHTML='<i style="background:linear-gradient(90deg,#db4224,#ffa326)"></i><span style="letter-spacing:.06em"></span>';
   document.querySelector('.bars').append(bar);

@@ -1115,3 +1115,20 @@ I18N_DICT.tr={"{0} / {1} dmg":"{0} / {1} hasar",
 "cheese wheel":"Peynir tekerleği",
 "mouse bombs":"Fare bombaları",
 "power cut! the mice are slow in the dark":"Elektrik kesildi! Karanlıkta fareler yavaş"};
+
+// Controls, shift results and owner requests
+Object.assign(I18N_DICT.tr, {
+  "welcome! put your thumb down anywhere and drag to walk around.": "Hoş geldin! Yürümek için parmağını ekranda istediğin yere koyup sürükle.",
+  "a customer is ordering! the kitchen cooks it first": "Bir müşteri sipariş verdi! Önce yemek hazırlanır",
+  "when the bell rings, run to the counter at the top to pick it up.": "Zil çalınca yemeği yukarıdaki tezgahtan al.",
+  "flick your thumb fast (or double-tap) to dash through mice and dodge.": "Farelerin arasından sıyrılmak için parmağını hızla kaydır veya ekrana iki kez dokun.",
+  "tap dash to dash through mice and dodge.": "Farelerin arasından sıyrılmak için atılma düğmesine dokun.",
+  "press space to dash through mice and dodge.": "Farelerin arasından sıyrılmak için boşluk tuşuna bas.",
+  "restaurant damage": "Yıkım hasarı",
+  "serve a regular customer in one shift": "Bir vardiyada bir müdavime servis yap",
+  "use frenzy {0} times in one shift": "Bir vardiyada {0} kez çılgınlık modunu etkinleştir",
+  "clear a level with the kitchen above {0}": "Mutfak göstergesini {0} üzerinde tutarak bir bölüm bitir",
+  "only {0} short of your best": "Rekoruna sadece {0} kaldı",
+  "so close!": "Çok yaklaştın!",
+  "level up → pick a card. survive until the chef boss shows up, then fork him! good luck!": "Seviye atlayınca bir kart seç. Baş aşçı gelene kadar dayan, sonra onu yen! İyi şanslar!"
+});
