@@ -19,7 +19,8 @@ enemy(x,e,sp,sz,isBoss){const t=e.t||0,spd=Math.hypot(e.vx||0,e.vy||0),mv=Math.m
  // hit: squish + tiny recoil shake
  const fl=Math.max(0,e.flash||0);if(fl>0){const k=Math.min(1,fl*7);sx*=1+.22*k;sy*=1-.18*k}
  const waddle=isBoss?Math.sin(e.spin*3||0)*.12:Math.sin(t*f*.5)*.1*mv+Math.sin(t*14)*.03;
- x.translate(e.x+(fl>0?(Math.random()-.5)*2.4:0),e.y);x.rotate((e.ang||0)+Math.PI/2+waddle);x.scale(sx*sc,sy*sc);
+ const impulse=fl>0&&!Shift.reduced&&Number.isFinite(e.hitDir)?Math.sin(Math.min(1,Math.max(0,(Game.t-e.hitAt)/.12))*Math.PI)*(isBoss?2:5):0;
+ x.translate(e.x+impulse*Math.cos(e.hitDir||0),e.y+impulse*Math.sin(e.hitDir||0));x.rotate((e.ang||0)+Math.PI/2+waddle);x.scale(sx*sc,sy*sc);
  Anim.blit(x,sp,sz,A,isBoss);
  if(fl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,fl*6);Anim.blit(x,sp,sz,A,isBoss);x.globalAlpha=1;x.globalCompositeOperation='source-over'}},
 shadows(x,list,vis){const sh=Sprites.get('eshadow',64,(g,S)=>{const r=S/2,q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,'rgba(0,0,0,.34)');q.addColorStop(.6,'rgba(0,0,0,.2)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(-r,-r,S,S)});for(const e of list){if(!vis(e,e.r+22))continue;const t=e.t||0,sc=t<.3?Math.max(.05,Anim.pop(t/.3)):1,mv=Math.min(1,Math.hypot(e.vx||0,e.vy||0)/110),b=1+Math.sin(t*(e.boss?7:18))*.06*mv;
@@ -29,9 +30,9 @@ onKill(e){if(!e._sp||this.dead.length>70)return;const p=Game.p,a=p?Math.atan2(e.
 update(dt){for(const d of this.dead){d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=Math.pow(.02,dt);d.vy*=Math.pow(.02,dt);d.ang+=d.spin*dt*Math.max(0,1-d.t/d.life)}this.dead=this.dead.filter(d=>d.t<d.life)},
 drawDead(x){if(!this.dead.length)return;for(const d of this.dead){const k=d.t/d.life,pop=k<.12?1+k*2.5:1.3-(k-.12)*.7;x.save();x.globalAlpha=Math.max(0,1-k*k);
  x.translate(d.x,d.y);x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(2,d.sz*.18,d.sz*.3*(1-k*.5),d.sz*.14*(1-k*.5),0,0,TAU);x.fill();
- x.rotate(d.ang);x.scale(pop*(1+k*.35),pop*(1-k*.55));Anim.blit(x,d.sp,d.sz,d.art,d.boss);
+ x.translate(0,-4*k*(1-k)*(d.boss?12:23));x.rotate(d.ang);x.scale(pop*(1+k*.35),pop*(1-k*.55));Anim.blit(x,d.sp,d.sz,d.art,d.boss);
  // dizzy stars orbit over the tumbling mouse
- x.restore();x.save();x.globalAlpha=Math.max(0,1-k*1.4);x.fillStyle='#ffd166';x.strokeStyle='#5a3a10';x.lineWidth=1;
+ x.restore();if(!d.boss&&d.life<.5)continue;x.save();x.globalAlpha=Math.max(0,1-k*1.4);x.fillStyle='#ffd166';x.strokeStyle='#5a3a10';x.lineWidth=1;
  for(let i=0;i<3;i++){const a=d.t*9+i*TAU/3,sx=d.x+Math.cos(a)*d.sz*.28,sy=d.y-d.sz*.32+Math.sin(a)*d.sz*.1;Anim.star(x,sx,sy,3.4+(d.boss?3:0))}x.restore()}},
 star(x,cx,cy,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill();x.stroke()},
 install(){const k=Game.kill;Game.kill=function(e){const was=e.dead;const r=k.apply(this,arguments);if(!was&&e.dead)Anim.onKill(e);return r};

@@ -18,7 +18,7 @@ const Sig={
  hint(k,msg){if(this.shown[k]||Save.d.sigSeen[k]>=3)return;this.shown[k]=1;const s=Save.d.sigSeen;s[k]=(s[k]||0)+1;UI.toast(msg)},
  // ── champagne towers ──
  spawnTower(){const G=Game,p=G.p,used=new Set(G.towers.map(t=>t.table));
-  const c=Restaurant.tables.filter(T=>!used.has(T)&&!T.order&&U.dist2(T.x,T.y,p.x,p.y)>260*260&&U.dist2(T.x,T.y,p.x,p.y)<950*950);
+  const c=Restaurant.tables.filter(T=>!T.closed&&!used.has(T)&&!T.order&&U.dist2(T.x,T.y,p.x,p.y)>260*260&&U.dist2(T.x,T.y,p.x,p.y)<950*950);
   if(!c.length)return;const T=c[Math.random()*c.length|0];
   this.stat.tw++;G.towers.push({table:T,x:T.x,y:T.y,t:0,wob:0,fall:0,dir:0,byPlayer:0});
   FX.burst(T.x,T.y-30,18,'#ffe08a',200,5,.5);AudioSys.play('card');

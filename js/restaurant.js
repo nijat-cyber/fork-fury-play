@@ -2,7 +2,7 @@
 // ═══════════ THE RESTAURANT (floor, walls, kitchen, tables, chairs, plants) ═══════════
 const Restaurant={obs:[],tables:[],plants:[],holes:[],ready:false,pat:null,kpat:null,
 init(){if(this.ready)return;this.ready=true;const th=this.th||(this.th=THEMES.bistro),rng=new RNG(th.seed),T=this.tables,O=this.obs;T.length=0;O.length=0;this.plants.length=0;this.holes.length=0;this.pat=null;
-for(let gx=-1050;gx<=1050;gx+=420)for(let gy=-880;gy<=1220;gy+=400){if(Math.abs(gx)<300&&Math.abs(gy)<320)continue;const x=gx+rng.range(-45,45),y=gy+rng.range(-35,35);T.push({x,y,rot:rng.range(0,TAU),chairs:rng.pick([2,3,4,4]),cloth:rng.pick(th.cloths),food:rng.int(0,2)});O.push({c:1,x,y,r:54})}
+Rooms.plan(th,T,O,rng);
 for(const [x,y] of [[-1420,1420],[1420,1420],[-1420,-1230],[1420,-1230],[-1420,160],[1420,160],[-560,1430],[560,1430]]){this.plants.push({x,y,rot:rng.range(0,TAU)});O.push({c:1,x,y,r:30})}
 this.counter={x0:-900,y0:-1325,x1:900,y1:-1275};O.push(Object.assign({c:0},this.counter));
 this.stoves=[{x0:-1380,y0:-1490,x1:-1060,y1:-1420},{x0:1060,y0:-1490,x1:1380,y1:-1420}];for(const s of this.stoves)O.push(Object.assign({c:0},s));
@@ -36,8 +36,7 @@ x.fillStyle=this.th.wall;x.fillRect(v.x0-80,v.y0-80,v.x1-v.x0+160,v.y1-v.y0+160)
 x.globalAlpha=.25;x.fillStyle=this.th.wall2;for(let sx=Math.floor((v.x0-80)/40)*40;sx<v.x1+80;sx+=40)x.fillRect(sx,v.y0-80,16,v.y1-v.y0+160);x.globalAlpha=1;
 const x0=Math.max(v.x0-40,-A),y0=Math.max(v.y0-40,-A),x1=Math.min(v.x1+40,A),y1=Math.min(v.y1+40,A);
 if(x1>x0&&y1>y0){x.fillStyle=this.pat;x.fillRect(x0,y0,x1-x0,y1-y0);const ky=Math.min(y1,-1300);if(ky>y0){x.fillStyle=this.kpat;x.fillRect(x0,y0,x1-x0,ky-y0);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(x0,ky-6,x1-x0,6)}}
-// centre rug
-if(v.x0<300&&v.x1>-300&&v.y0<220&&v.y1>-220){x.fillStyle=this.th.rug;x.fillRect(-280,-200,560,400);x.strokeStyle=this.th.trim;x.lineWidth=8;x.strokeRect(-262,-182,524,364);x.lineWidth=2;x.strokeRect(-246,-166,492,332);x.globalAlpha=.35;x.fillStyle=this.th.trim;for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(i*70,-26);x.lineTo(i*70+22,0);x.lineTo(i*70,26);x.lineTo(i*70-22,0);x.closePath();x.fill()}x.globalAlpha=1}
+Rooms.floor(x,v);
 // baseboard, gold trim and mouse holes
 x.strokeStyle='#3a2414';x.lineWidth=16;x.strokeRect(-A-8,-A-8,2*A+16,2*A+16);x.strokeStyle='#c9a24a';x.lineWidth=3;x.strokeRect(-A-19,-A-19,2*A+38,2*A+38);
 x.fillStyle='#0d0705';for(const [w,p] of this.holes){x.beginPath();if(w==='b')x.arc(p,A,15,0,Math.PI);else if(w==='l')x.arc(-A,p,15,Math.PI/2,Math.PI*1.5);else x.arc(A,p,15,-Math.PI/2,Math.PI/2);x.fill()}},

@@ -152,7 +152,7 @@ draw(x,p,t){const P=p.look||Chars.look(p.pilot,Save.d.outfit),a=state(p,t),dt=a.
  // footstep dust
  if(live&&dt&&sp>140&&!dash){const s=Math.sign(Math.cos(a.ph));if(s!==a.step&&s<0&&FX.burst)FX.burst(p.x-dir*4,p.y+25,2,'#d9c3a5',36,3,.35);a.step=s}
  // dash afterimages
- if(dt){if(dash&&(a.ghT-=dt)<=0){a.ghT=.035;a.gh.push({x:p.x,y:p.y,l:.22})}for(const g of a.gh)g.l-=dt;a.gh=a.gh.filter(g=>g.l>0)}
+ if(dt){if(dash&&!Shift.reduced&&(a.ghT-=dt)<=0){a.ghT=.095;a.gh.push({x:p.x,y:p.y,l:.095})}for(const g of a.gh)g.l-=dt;a.gh=a.gh.filter(g=>g.l>0)}
  // ── draw ──
  const shadowK=1-clamp(Math.abs(Math.sin(a.ph))*.15*Math.min(1,sp/220),0,.2);
  x.save();x.translate(p.x,p.y);x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(0,27,16*shadowK,5.5*shadowK,0,0,TAU);x.fill();x.restore();

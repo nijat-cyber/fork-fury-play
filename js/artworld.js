@@ -13,7 +13,7 @@ install(){const R=Restaurant,df=R.drawFloor,dfu=R.drawFurniture,st=R.setTheme;co
  // floors: swap the generated patterns for painted tiles once they are loaded
  R.drawFloor=function(x,v){this.init();const k=W.key(),want=Art.on()&&Art.get('floor_'+k)&&Art.get('floor_kitchen')?k:'';
   if(this._art!==want){this._art=want;if(want){this.pat=W.pattern(x,'floor_'+k,560);this.kpat=W.pattern(x,'floor_kitchen',420)}else this.pat=null}
-  df.call(this,x,v);if(want)W.holes(x,v);W.rug(x,v,k)};
+  df.call(this,x,v);if(want)W.holes(x,v);};
  R.drawFurniture=function(x,v,t){const k=W.key();if(!Art.get('table_'+k)||!Art.get('counter_plain'))return dfu.call(this,x,v,t);W.furniture(x,v,t,k)};
  const pd=People.drawFloor;People.drawFloor=function(x,v){if(!Game.p||!Art.get('mess_soup'))return pd.call(this,x,v);W.messes(x,v)};
  W.preload()},

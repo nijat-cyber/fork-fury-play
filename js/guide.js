@@ -39,14 +39,22 @@ draw(x){const G=Game,p=G.p;if(!p||G.state==='menu')return;const t=G.t,pulse=.5+M
  const label=(lx,ly,txt,col)=>{x.font='900 17px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(txt).width+22;
   x.fillStyle='rgba(20,10,6,.82)';x.beginPath();x.roundRect?x.roundRect(lx-w/2,ly-15,w,30,15):x.rect(lx-w/2,ly-15,w,30);x.fill();x.strokeStyle=col;x.lineWidth=2.5;x.stroke();x.fillStyle=col;x.fillText(txt,lx,ly+1)};
  if(p.carry&&p.carry.table&&p.carry.table.order){const T=p.carry.table;tx=T.x;ty=T.y;
-  x.strokeStyle='rgba(42,157,143,'+(.45+pulse*.45)+')';x.lineWidth=5;x.setLineDash([14,10]);x.lineDashOffset=-t*40;x.beginPath();x.arc(T.x,T.y,92+pulse*8,0,TAU);x.stroke();x.setLineDash([]);
-  label(T.x,T.y-128-pulse*4,'DELIVER HERE ⬇','#5fd4c4')}
+  x.strokeStyle='rgba(42,157,143,'+(.45+pulse*.45)+')';x.lineWidth=5;x.setLineDash([14,10]);x.lineDashOffset=-t*40;x.beginPath();x.arc(T.x,T.y,99+pulse*2,-1.22,Math.PI+1.22);x.strokeStyle="#19362fc4";x.lineWidth=5;x.stroke();x.strokeStyle="#76efcd";x.lineWidth=2.6;x.stroke();x.setLineDash([]);
+  if(Tut.on&&G.delivered===0)label(T.x,T.y-128-pulse*4,'DELIVER HERE ⬇','#5fd4c4')}
  else if(this.need()){const cx=U.clamp(p.x,-840,840);tx=cx;ty=-1250;
   x.fillStyle='rgba(255,209,102,'+(.10+pulse*.12)+')';x.fillRect(-900,-1272,1800,46);x.strokeStyle='rgba(255,209,102,'+(.4+pulse*.4)+')';x.lineWidth=3;x.setLineDash([16,10]);x.lineDashOffset=-t*40;x.strokeRect(-900,-1272,1800,46);x.setLineDash([]);
-  label(cx,-1185-pulse*5,'⬆ PICK UP ORDER HERE','#ffd166')}
+  if(Tut.on&&G.delivered===0)label(cx,-1185-pulse*5,'⬆ PICK UP ORDER HERE','#ffd166')}
  const I=People.insp;if(I)label(I.x,I.y-96-pulse*4,'🕵️ INSPECTOR · KEEP IT CLEAN','#bde0fe');
  // guide line for new players
- if(tx!=null&&(p.carry||(Save.d.served||0)<6)){const d=Math.hypot(tx-p.x,ty-p.y);if(d>110){const ux=(tx-p.x)/d,uy=(ty-p.y)/d,s=40,e=Math.min(d-70,900);x.strokeStyle=p.carry?'rgba(95,212,196,.75)':'rgba(255,209,102,.75)';x.lineWidth=5;x.lineCap='round';x.setLineDash([2,16]);x.lineDashOffset=-t*60;x.beginPath();x.moveTo(p.x+ux*s,p.y+uy*s);x.lineTo(p.x+ux*e,p.y+uy*e);x.stroke();x.setLineDash([])}}},
+ if(tx!=null&&(p.carry||(Save.d.served||0)<6)){const d=Math.hypot(tx-p.x,ty-p.y);if(d>110){const path=Rooms.guide(p,tx,ty);
+  x.strokeStyle=p.carry?'rgba(95,212,196,.75)':'rgba(255,209,102,.75)';x.lineWidth=5;x.lineCap='round';x.setLineDash([2,16]);x.lineDashOffset=-t*60;x.beginPath();let a=p,travel=0;
+  for(const b of path){
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+   const start=Math.max(0,40-travel),stop=Math.min(900-travel,len-(b===path[path.length-1]?70:0));
+   if(stop>start){x.moveTo(a.x+dx*start/len,a.y+dy*start/len);x.lineTo(a.x+dx*stop/len,a.y+dy*stop/len)}
+   travel+=len;a=b;if(travel>=900)break
+  }
+  x.stroke();x.setLineDash([])}}},
 hud(){const p=Game.p;if(!p)return;const I=People.insp,g=I?(Fair.grade(I.viol)):'';const s=I&&!p.carry?'🕵️ Inspector: keep his circle clean · Grade '+g:p.carry?'🍽️ Take '+p.carry.dish+' to the table with the bubble → TIPS 💰 + heal ❤️':this.need()?'🔔 Order ready! Touch the COUNTER at the top to pick it up':'';
  if(s!==this.hudTxt){this.hudTxt=s;$('h-carry').textContent=s}},
 install(){const G=this;
